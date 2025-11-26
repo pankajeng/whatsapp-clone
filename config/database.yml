@@ -1,0 +1,24 @@
+default: &default
+  adapter: mysql2
+  encoding: utf8mb4
+  host: localhost
+  username: dev
+  password: developer
+  pool: 5
+
+development:
+  <<: *default
+  database: app_development
+
+  redis:
+    host: 127.0.0.1
+    port: 6379sss
+    db: 0
+    options:
+      namespace: app_development
+      expires_in: 86400
+      compress: false
+
+test:
+  <<: *default
+  database: app_test
